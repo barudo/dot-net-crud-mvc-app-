@@ -1,0 +1,15 @@
+@model PayTable
+
+@{
+    ViewData["Title"] = "Create Pay Row";
+}
+
+<h1>Create Pay Row</h1>
+
+<form asp-action="Create" method="post">
+    @await Html.PartialAsync("_Form", Model)
+    <div class="form-actions">
+        <button type="submit">Create</button>
+        <a asp-action="Index">Cancel</a>
+    </div>
+</form>

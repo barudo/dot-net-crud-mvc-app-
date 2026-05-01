@@ -1,0 +1,94 @@
+@model IReadOnlyList<PayTable>
+@using System.Text.Json
+
+@{
+    ViewData["Title"] = "Pay Tables";
+    var angularRows = JsonSerializer.Serialize(Model);
+}
+
+<div class="page-heading">
+    <div>
+        <h1>Pay Tables</h1>
+        <p>@Model.Count rows loaded from SQL Server.</p>
+    </div>
+    <a class="button" asp-action="Create">Create Pay Row</a>
+</div>
+
+<section>
+    <h2>MVC Table</h2>
+    <div class="table-wrap">
+        <table>
+            <thead>
+                <tr>
+                    <th>Pay Table</th>
+                    <th>Start Date</th>
+                    <th>End Date</th>
+                    <th>Pay Plan</th>
+                    <th>Grade</th>
+                    <th>Step</th>
+                    <th>Basic Salary</th>
+                    <th class="actions">Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var item in Model)
+                {
+                    <tr>
+                        <td>@item.PayTableCode</td>
+                        <td>@item.StartDate.ToString("yyyy-MM-dd")</td>
+                        <td>@item.EndDate.ToString("yyyy-MM-dd")</td>
+                        <td>@item.PayPlan</td>
+                        <td>@item.Grade</td>
+                        <td>@item.Step</td>
+                        <td>@item.BasicSalary.ToString("C0")</td>
+                        <td class="actions">
+                            <a asp-action="Details" asp-route-id="@item.PayTableId">Details</a>
+                            <a asp-action="Edit" asp-route-id="@item.PayTableId">Edit</a>
+                            <a asp-action="Delete" asp-route-id="@item.PayTableId">Delete</a>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</section>
+
+<section ng-app="payTableApp" ng-controller="PayTableController as vm">
+    <h2>AngularJS 1.8 ng-repeat Example</h2>
+    <div class="table-wrap">
+        <table>
+            <thead>
+                <tr>
+                    <th>Pay Table</th>
+                    <th>Start Date</th>
+                    <th>End Date</th>
+                    <th>Pay Plan</th>
+                    <th>Grade</th>
+                    <th>Step</th>
+                    <th>Basic Salary</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr ng-repeat="row in vm.rows">
+                    <td>{{ row.payTableCode }}</td>
+                    <td>{{ row.startDate | date:'yyyy-MM-dd' }}</td>
+                    <td>{{ row.endDate | date:'yyyy-MM-dd' }}</td>
+                    <td>{{ row.payPlan }}</td>
+                    <td>{{ row.grade }}</td>
+                    <td>{{ row.step }}</td>
+                    <td>{{ row.basicSalary | currency:'$':0 }}</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</section>
+
+@section Scripts {
+    <script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.8.3/angular.min.js"></script>
+    <script>
+        angular.module('payTableApp', [])
+            .controller('PayTableController', function () {
+                this.rows = @Html.Raw(angularRows);
+            });
+    </script>
+}

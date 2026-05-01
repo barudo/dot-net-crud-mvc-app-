@@ -1,0 +1,29 @@
+@model PayTable
+
+@{
+    ViewData["Title"] = "Pay Row Details";
+}
+
+<h1>Pay Row Details</h1>
+
+<dl class="details-list">
+    <dt>Pay Table</dt>
+    <dd>@Model.PayTableCode</dd>
+    <dt>Start Date</dt>
+    <dd>@Model.StartDate.ToString("yyyy-MM-dd")</dd>
+    <dt>End Date</dt>
+    <dd>@Model.EndDate.ToString("yyyy-MM-dd")</dd>
+    <dt>Pay Plan</dt>
+    <dd>@Model.PayPlan</dd>
+    <dt>Grade</dt>
+    <dd>@Model.Grade</dd>
+    <dt>Step</dt>
+    <dd>@Model.Step</dd>
+    <dt>Basic Salary</dt>
+    <dd>@Model.BasicSalary.ToString("C0")</dd>
+</dl>
+
+<div class="form-actions">
+    <a class="button" asp-action="Edit" asp-route-id="@Model.PayTableId">Edit</a>
+    <a asp-action="Index">Back to List</a>
+</div>

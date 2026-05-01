@@ -1,0 +1,15 @@
+@model PayTable
+
+@{
+    ViewData["Title"] = "Edit Pay Row";
+}
+
+<h1>Edit Pay Row</h1>
+
+<form asp-action="Edit" asp-route-id="@Model.PayTableId" method="post">
+    @await Html.PartialAsync("_Form", Model)
+    <div class="form-actions">
+        <button type="submit">Save</button>
+        <a asp-action="Index">Cancel</a>
+    </div>
+</form>

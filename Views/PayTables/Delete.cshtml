@@ -1,0 +1,17 @@
+@model PayTable
+
+@{
+    ViewData["Title"] = "Delete Pay Row";
+}
+
+<h1>Delete Pay Row</h1>
+
+<p>Confirm deletion of pay table row @Model.PayTableCode, grade @Model.Grade, step @Model.Step.</p>
+
+<form asp-action="Delete" asp-route-id="@Model.PayTableId" method="post">
+    <input type="hidden" asp-for="PayTableId" />
+    <div class="form-actions">
+        <button class="danger" type="submit">Delete</button>
+        <a asp-action="Index">Cancel</a>
+    </div>
+</form>

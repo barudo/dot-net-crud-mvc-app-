@@ -1,0 +1,35 @@
+@model PayTable
+
+<div asp-validation-summary="ModelOnly" class="validation"></div>
+
+<input type="hidden" asp-for="PayTableId" />
+
+<div class="form-grid">
+    <label asp-for="PayTableCode"></label>
+    <input asp-for="PayTableCode" />
+    <span asp-validation-for="PayTableCode" class="validation"></span>
+
+    <label asp-for="StartDate"></label>
+    <input asp-for="StartDate" type="date" />
+    <span asp-validation-for="StartDate" class="validation"></span>
+
+    <label asp-for="EndDate"></label>
+    <input asp-for="EndDate" type="date" />
+    <span asp-validation-for="EndDate" class="validation"></span>
+
+    <label asp-for="PayPlan"></label>
+    <input asp-for="PayPlan" />
+    <span asp-validation-for="PayPlan" class="validation"></span>
+
+    <label asp-for="Grade"></label>
+    <input asp-for="Grade" />
+    <span asp-validation-for="Grade" class="validation"></span>
+
+    <label asp-for="Step"></label>
+    <input asp-for="Step" />
+    <span asp-validation-for="Step" class="validation"></span>
+
+    <label asp-for="BasicSalary"></label>
+    <input asp-for="BasicSalary" type="number" step="0.01" />
+    <span asp-validation-for="BasicSalary" class="validation"></span>
+</div>
