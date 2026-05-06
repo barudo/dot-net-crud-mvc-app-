@@ -201,14 +201,43 @@ The script creates:
    Server=localhost;Database=PayTableDb;User Id=sa;Password=<password>;TrustServerCertificate=True;
    ```
 
-3. Restore and run the app:
+3. Start the SQL Server container if it is not already running:
+
+   ```bash
+   docker compose up -d
+   ```
+
+4. Load or refresh the database data:
+
+   ```bash
+   docker compose exec sqlserver /opt/mssql-tools18/bin/sqlcmd \
+     -S localhost \
+     -U sa \
+     -P 'PayTablePass123!' \
+     -C \
+     -i /var/opt/mssql/scripts/setup-pay-table.sql
+   ```
+
+5. Restore and build the app:
 
    ```bash
    dotnet restore
-   dotnet run
+   dotnet build
    ```
 
-4. Open the URL printed by `dotnet run`.
+6. Run the server on the local HTTP port:
+
+   ```bash
+   dotnet run --urls http://localhost:5041
+   ```
+
+7. Open the pay table page in a browser:
+
+   ```text
+   http://localhost:5041/PayTables
+   ```
+
+   The server stays running while the terminal command is active. Press `Ctrl+C` in that terminal to stop it.
 
 The default route opens the pay table list page:
 
